@@ -2,7 +2,10 @@ from __future__ import annotations
 
 from typing import Any
 
-from fastmcp import FastMCP
+from fastmcp import FastMCP  # type: ignore
+
+from starlette.requests import Request  # type: ignore
+from starlette.responses import PlainTextResponse  # type: ignore
 
 from .config import SearchConfig
 from .file_access import WorkspaceFileAccess
@@ -18,6 +21,11 @@ def create_mcp(server_name: str = "WorkspaceSearchServer") -> FastMCP:
     """
 
     mcp = FastMCP(name=server_name, mask_error_details=True)
+
+    @mcp.custom_route("/health", methods=["GET"])
+    async def health_check(request: Request) -> PlainTextResponse:
+        # Lightweight readiness check for HTTP transport.
+        return PlainTextResponse("OK")
 
     @mcp.resource("workspace://files/{path*}", description="Read-only workspace file metadata.")
     def workspace_file_metadata(path: str) -> dict[str, Any]:
