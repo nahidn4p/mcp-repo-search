@@ -1,0 +1,21 @@
+[project]
+name = "mcp-search-server"
+version = "0.1.0"
+description = "FastMCP server for repo-aware workspace search with citations and optional hybrid embeddings."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "fastmcp>=0.1.0",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+]
+
